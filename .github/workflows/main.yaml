@@ -8,6 +8,7 @@ on:
 
 env:
   IMAGE_NAME: tiredness-mlops-app
+  PYTHONPATH: .
 
 jobs:
   train-and-validate:
