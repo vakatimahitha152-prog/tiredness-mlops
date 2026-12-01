@@ -1,0 +1,137 @@
+{
+  "numeric": {
+    "number_of_decisions_made": {
+      "min": 82.0,
+      "max": 164.0,
+      "median": 120.0,
+      "mean": 120.07491666666667,
+      "dtype": "int"
+    },
+    "context_switch_count": {
+      "min": 0.0,
+      "max": 19.0,
+      "median": 8.0,
+      "mean": 7.981,
+      "dtype": "int"
+    },
+    "notifications_received": {
+      "min": 30.0,
+      "max": 101.0,
+      "median": 65.0,
+      "mean": 64.91283333333334,
+      "dtype": "int"
+    },
+    "screen_time_min": {
+      "min": 20.0,
+      "max": 843.6,
+      "median": 303.5,
+      "mean": 303.0912666666666,
+      "dtype": "float"
+    },
+    "deep_work_min": {
+      "min": 0.0,
+      "max": 308.4,
+      "median": 94.8,
+      "mean": 96.728475,
+      "dtype": "float"
+    },
+    "task_complexity_avg": {
+      "min": 1.0,
+      "max": 10.0,
+      "median": 5.5,
+      "mean": 5.516366666666666,
+      "dtype": "float"
+    },
+    "caffeine_mg": {
+      "min": 0.0,
+      "max": 421.6,
+      "median": 128.5,
+      "mean": 130.43625,
+      "dtype": "float"
+    },
+    "break_frequency": {
+      "min": 0.0,
+      "max": 13.0,
+      "median": 4.0,
+      "mean": 4.003,
+      "dtype": "int"
+    },
+    "sleep_hours": {
+      "min": 3.0,
+      "max": 11.0,
+      "median": 6.91,
+      "mean": 6.9013133333333325,
+      "dtype": "float"
+    },
+    "deep_sleep_pct": {
+      "min": 0.0,
+      "max": 41.38,
+      "median": 18.96,
+      "mean": 19.02413916666667,
+      "dtype": "float"
+    },
+    "hydration_l": {
+      "min": 0.3,
+      "max": 4.57,
+      "median": 1.89,
+      "mean": 1.900985,
+      "dtype": "float"
+    },
+    "noise_level_db": {
+      "min": 20.0,
+      "max": 83.0,
+      "median": 47.9,
+      "mean": 47.874233333333336,
+      "dtype": "float"
+    },
+    "temperature_c": {
+      "min": 15.0,
+      "max": 35.0,
+      "median": 23.0,
+      "mean": 22.99964166666667,
+      "dtype": "float"
+    },
+    "workload_score": {
+      "min": 1.0,
+      "max": 10.0,
+      "median": 5.7,
+      "mean": 5.7008833333333335,
+      "dtype": "float"
+    }
+  },
+  "categorical": {
+    "mood": {
+      "categories": [
+        "Happy",
+        "Low",
+        "Neutral"
+      ],
+      "mode": "Happy"
+    },
+    "work_type": {
+      "categories": [
+        "Manual",
+        "Office",
+        "Remote",
+        "Student"
+      ],
+      "mode": "Student"
+    },
+    "work_environment": {
+      "categories": [
+        "Moderate Noise",
+        "Noisy",
+        "Quiet"
+      ],
+      "mode": "Quiet"
+    }
+  },
+  "target": {
+    "name": "mental_tiredness_score",
+    "min": 0.0,
+    "max": 76.74,
+    "mean": 25.190666666666665,
+    "p25": 16.677500000000002,
+    "p75": 33.5125
+  }
+}

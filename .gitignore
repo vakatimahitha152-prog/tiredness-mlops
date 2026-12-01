@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+myenv/
+.venv/
+.pytest_cache/
+mlruns/
+mlflow.db
+data/monitoring/*.csv
+.env
+.DS_Store
+/models

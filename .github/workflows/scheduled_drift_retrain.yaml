@@ -1,0 +1,93 @@
+name: Scheduled drift monitor + continuous training
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"          # Mondays 00:00 UTC
+  workflow_dispatch:
+    inputs:
+      simulate_drift:
+        description: "Inject shifted traffic to test the alert + retrain path"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    outputs:
+      drift_detected: ${{ steps.monitor.outputs.drift_detected }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dvc.txt
+      - run: pip install -r requirements-dvc.txt
+
+      # Only the cheap data stages are needed for the baseline (data/processed/train.csv)
+      - name: Build baseline (data stages only - no model training)
+        run: dvc repro data_preprocessing
+
+      # TODO (production): replace the sample-data step with a pull of real inference logs,
+      # e.g. `aws s3 cp s3://<bucket>/inference_logs.csv data/monitoring/inference_logs.csv`
+      - name: Run drift detection
+        id: monitor
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: |
+          if [ "${{ inputs.simulate_drift }}" = "true" ]; then
+            python src/monitor_drift.py --simulate-drift
+          else
+            python src/monitor_drift.py --generate-sample-data
+          fi
+
+      - name: Upload drift reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-reports
+          path: reports/drift_*
+
+      - name: Open GitHub issue on drift
+        if: steps.monitor.outputs.drift_detected == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('reports/drift_alert.md', 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `Data drift detected (${new Date().toISOString().slice(0,10)})`,
+              body, labels: ['drift', 'mlops']
+            });
+
+  retrain:
+    needs: drift-check
+    if: needs.drift-check.outputs.drift_detected == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dvc.txt
+      - run: pip install -r requirements-dvc.txt
+
+      - name: Continuous training
+        run: dvc repro --force
+
+      - name: Quality gate on the new champion
+        run: python src/quality_gate.py
+
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dvc.lock reports/metrics.json reports/model_selection.json reports/model_comparison.csv reports/model_comparison.md
+          git diff --cached --quiet || git commit -m "ci: automated retrain after data drift"
+          git push
+      # Model binaries live in DVC. To share them, configure a remote (e.g. S3) and add a `dvc push` step here.

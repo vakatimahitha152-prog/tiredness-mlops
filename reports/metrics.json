@@ -1,0 +1,13 @@
+{
+  "champion": "Ridge",
+  "test_rmse": 6.0377,
+  "test_mae": 4.8285,
+  "test_r2": 0.7536,
+  "cv_val_rmse": 5.9201,
+  "cv_val_r2": 0.7641,
+  "overfit_gap_r2": 0.0012,
+  "latency_ms": 3.203,
+  "model_size_mb": 0.0053,
+  "fallback_used": false,
+  "n_test": 3000
+}

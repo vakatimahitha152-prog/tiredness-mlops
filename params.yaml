@@ -1,0 +1,62 @@
+# Central configuration for the whole pipeline (DVC tracks changes to these keys)
+data:
+  raw_path: data/raw/train.csv
+  ingested_path: data/ingested/data.csv
+  target: mental_tiredness_score
+  numeric_features:
+    - number_of_decisions_made
+    - context_switch_count
+    - notifications_received
+    - screen_time_min
+    - deep_work_min
+    - task_complexity_avg
+    - caffeine_mg
+    - break_frequency
+    - sleep_hours
+    - deep_sleep_pct
+    - hydration_l
+    - noise_level_db
+    - temperature_c
+    - workload_score
+  categorical_features:
+    - mood
+    - work_type
+    - work_environment
+
+split:
+  test_size: 0.2
+  random_state: 42
+  target_bins: 10          # split is stratified on target deciles (regression-safe stratification)
+
+training:
+  cv_folds: 5
+  random_state: 42
+  n_jobs: -1
+  overfit_penalty: 0.5     # Optuna objective = val_RMSE + penalty * max(0, val_RMSE - train_RMSE)
+  mlflow_tracking_uri: sqlite:///mlflow.db
+  mlflow_experiment: mental-tiredness-regression
+  n_trials:                # Optuna trials per model (raise for a more exhaustive search)
+    Ridge: 15
+    KNN: 20
+    DecisionTree: 25
+    SVR: 10
+    RandomForest: 12
+    GradientBoosting: 15
+
+selection:
+  max_overfit_gap_r2: 0.10   # hard filter: (train R2 - CV val R2) must be below this
+  rmse_tolerance_pct: 1.0    # finalists are within 1% of the best validation RMSE
+  weights:                   # Cost = w_size*Size + w_time*TrainTime + w_latency*Latency (min-max normalised)
+    size: 0.4
+    train_time: 0.3
+    latency: 0.3
+
+quality_gate:
+  min_test_r2: 0.70          # set ~0.05 below your first real `dvc repro` test R2 (see README)
+  max_gap_r2: 0.10
+
+monitoring:
+  drift_threshold: 0.5       # alert when > 50% of monitored columns drift
+  alpha: 0.05                # significance level for KS / chi-square tests
+  min_rows: 30               # minimum production rows before a drift verdict is issued
+  sample_rows: 300
