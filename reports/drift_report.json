@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-01T15:37:36+00:00",
+  "n_baseline": 12000,
+  "n_current": 400,
+  "alpha": 0.05,
+  "threshold": 0.5,
+  "status": "ok",
+  "columns": [
+    {
+      "feature": "number_of_decisions_made",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.06116666666666659,
+      "p_value": 0.10599420891143607,
+      "drifted": false,
+      "baseline_mean": 120.07491666666667,
+      "current_mean": 119.2875
+    },
+    {
+      "feature": "context_switch_count",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.017166666666666663,
+      "p_value": 0.9997619314416961,
+      "drifted": false,
+      "baseline_mean": 7.981,
+      "current_mean": 8.03
+    },
+    {
+      "feature": "notifications_received",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.02316666666666667,
+      "p_value": 0.9825231772646568,
+      "drifted": false,
+      "baseline_mean": 64.91283333333334,
+      "current_mean": 65.0
+    },
+    {
+      "feature": "screen_time_min",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.04874999999999996,
+      "p_value": 0.30655721460620156,
+      "drifted": false,
+      "baseline_mean": 303.0912666666666,
+      "current_mean": 309.0318530337216
+    },
+    {
+      "feature": "deep_work_min",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.05824999999999991,
+      "p_value": 0.13907406461993177,
+      "drifted": false,
+      "baseline_mean": 96.728475,
+      "current_mean": 95.37816801794372
+    },
+    {
+      "feature": "task_complexity_avg",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.03275,
+      "p_value": 0.7881302542428366,
+      "drifted": false,
+      "baseline_mean": 5.516366666666666,
+      "current_mean": 5.505821492562409
+    },
+    {
+      "feature": "caffeine_mg",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.05308333333333337,
+      "p_value": 0.2176948988794788,
+      "drifted": false,
+      "baseline_mean": 130.43625,
+      "current_mean": 130.65674302955205
+    },
+    {
+      "feature": "break_frequency",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.021333333333333343,
+      "p_value": 0.9930881699511059,
+      "drifted": false,
+      "baseline_mean": 4.003,
+      "current_mean": 4.03
+    },
+    {
+      "feature": "sleep_hours",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.033333333333333326,
+      "p_value": 0.7700465108276751,
+      "drifted": false,
+      "baseline_mean": 6.9013133333333325,
+      "current_mean": 6.857004476430238
+    },
+    {
+      "feature": "deep_sleep_pct",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.02516666666666667,
+      "p_value": 0.9618459538981641,
+      "drifted": false,
+      "baseline_mean": 19.02413916666667,
+      "current_mean": 19.104213123601024
+    },
+    {
+      "feature": "hydration_l",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.03325,
+      "p_value": 0.7726539176884737,
+      "drifted": false,
+      "baseline_mean": 1.900985,
+      "current_mean": 1.8924399261287925
+    },
+    {
+      "feature": "noise_level_db",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.04149999999999998,
+      "p_value": 0.5044877123664564,
+      "drifted": false,
+      "baseline_mean": 47.874233333333336,
+      "current_mean": 47.29603625383847
+    },
+    {
+      "feature": "temperature_c",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.07041666666666668,
+      "p_value": 0.04101663137339695,
+      "drifted": true,
+      "baseline_mean": 22.99964166666667,
+      "current_mean": 23.311546832678278
+    },
+    {
+      "feature": "workload_score",
+      "type": "numeric",
+      "test": "KS",
+      "statistic": 0.05224999999999996,
+      "p_value": 0.2330709981412139,
+      "drifted": false,
+      "baseline_mean": 5.7008833333333335,
+      "current_mean": 5.673442484590493
+    },
+    {
+      "feature": "mood",
+      "type": "categorical",
+      "test": "Chi-square",
+      "statistic": 1.0512097601175459,
+      "p_value": 0.5911976525205374,
+      "drifted": false,
+      "baseline_mean": "mode=Happy",
+      "current_mean": "mode=Happy"
+    },
+    {
+      "feature": "work_type",
+      "type": "categorical",
+      "test": "Chi-square",
+      "statistic": 1.4019773817278491,
+      "p_value": 0.7050712874303284,
+      "drifted": false,
+      "baseline_mean": "mode=Student",
+      "current_mean": "mode=Student"
+    },
+    {
+      "feature": "work_environment",
+      "type": "categorical",
+      "test": "Chi-square",
+      "statistic": 0.5819740710961663,
+      "p_value": 0.7475253692119762,
+      "drifted": false,
+      "baseline_mean": "mode=Quiet",
+      "current_mean": "mode=Quiet"
+    }
+  ],
+  "n_columns": 17,
+  "n_drifted": 1,
+  "drift_share": 0.0588,
+  "dataset_drift": false
+}
