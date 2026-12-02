@@ -16,3 +16,10 @@ data/monitoring/*.csv
 /reports/model_comparison.csv
 /reports/model_comparison.md
 /reports/evaluation_details.json
+/data/ingested
+/data/processed
+/models
+/reports/model_selection.json
+/reports/model_comparison.csv
+/reports/model_comparison.md
+/reports/evaluation_details.json
